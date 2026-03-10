@@ -1,0 +1,8 @@
+flowchart TB
+    ROOT["Offline Root CA"] --> ICA["Issuing CA"]
+    ICA --> USER["Certificados de Usuario"]
+    ICA --> DEV["Certificados de Dispositivo"]
+    ICA --> SVC["Certificados de Servicio"]
+    ICA --> OCSP["Responder OCSP"]
+    ICA --> CRL["Publicación CRL"]
+    RA["RA/SCEP"] --> ICA

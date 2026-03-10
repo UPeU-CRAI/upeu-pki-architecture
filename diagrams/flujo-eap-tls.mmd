@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as Cliente
+    participant R as FreeRADIUS
+    participant O as OCSP/CRL
+    participant E as EJBCA Issuing CA
+
+    C->>R: Inicio EAP-TLS + Certificado
+    R->>R: Validar cadena de confianza
+    R->>O: Consultar estado de revocación
+    O-->>R: Estado válido/revocado
+    R->>R: Aplicar políticas de autorización
+    R-->>C: Accept / Reject
+    E-->>O: Publicación periódica de estado

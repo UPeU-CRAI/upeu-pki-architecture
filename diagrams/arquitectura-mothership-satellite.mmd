@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph M["Mothership (Sede Central)"]
+      ROOT["Offline Root CA"]
+      ICA["Issuing CA\nEJBCA Community"]
+      RA["RA / SCEP"]
+      VAL["OCSP / CRL"]
+    end
+
+    subgraph S1["Satellite A"]
+      RAD1["FreeRADIUS"]
+      AP1["Acceso 802.1X"]
+    end
+
+    subgraph S2["Satellite B"]
+      RAD2["FreeRADIUS"]
+      AP2["Acceso 802.1X"]
+    end
+
+    INTUNE["Intune"]
+    ENTRA["Entra ID"]
+    CLIENTE["Usuarios / Dispositivos"]
+
+    ROOT --> ICA
+    ENTRA --> INTUNE
+    INTUNE --> RA
+    RA --> ICA
+    ICA --> VAL
+    CLIENTE --> AP1 --> RAD1
+    CLIENTE --> AP2 --> RAD2
+    RAD1 --> VAL
+    RAD2 --> VAL
